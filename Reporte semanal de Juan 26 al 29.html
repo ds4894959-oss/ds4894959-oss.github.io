@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Desempeño - Juan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { background-color: white !important; }
+            .no-print { display: none !important; }
+            .print-break-inside-avoid { break-inside: avoid; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+        .tab-btn.active { background-color: #2563eb; color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto relative">
+        
+        <!-- Header Profile -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mt-8 mb-6 flex flex-col md:flex-row items-center justify-between print-break-inside-avoid">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-gradient-to-tr from-sky-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-md">
+                    J
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Juan</h1>
+                    <p class="text-slate-500 font-medium">Reporte de Desempeño Semanal</p>
+                </div>
+            </div>
+            <div class="mt-4 md:mt-0 bg-cyan-50 text-cyan-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 border border-cyan-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                26 al 29 de Mayo, 2026
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="no-print flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-4">
+            <button onclick="switchTab('resumen', this)" class="tab-btn active px-5 py-2.5 rounded-xl font-medium transition-all flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                Inicio / Resumen
+            </button>
+        </div>
+
+        <!-- CONTENIDOS -->
+
+        <!-- Resumen -->
+        <div id="resumen" class="tab-content active space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center print-break-inside-avoid">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">¡Hola Juan! 👋</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Este pequeño resumen visual nos ayudará a ver cómo venimos en la semana. El objetivo es que sigamos mejorando en equipo. Se valora mucho cuando te comunicas si hay dudas o faltan cosas.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-break-inside-avoid">
+                <!-- Tarjeta Mejoras -->
+                <div onclick="switchTab('oportunidades')" class="bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl p-6 text-white shadow-sm flex flex-col justify-between h-full cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mb-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <h3 class="text-2xl font-bold mb-1">Detalles a ajustar</h3>
+                        <p class="text-amber-50 opacity-90">Detectamos 3 puntitos operativos para prestar atención la próxima semana.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-end font-semibold text-amber-50 gap-2 opacity-90">
+                        Ver detalles <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Fortalezas -->
+                <div onclick="switchTab('fortalezas')" class="bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl p-6 text-white shadow-sm flex flex-col justify-between h-full cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mb-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <h3 class="text-2xl font-bold mb-1">¡Buen Trabajo!</h3>
+                        <p class="text-emerald-50 opacity-90">Destacamos tu resolución y trabajo colaborativo.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-end font-semibold text-emerald-50 gap-2 opacity-90">
+                        Ver fortalezas <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oportunidades de Mejora -->
+        <div id="oportunidades" class="tab-content space-y-4 print-break-inside-avoid">
+            <h2 class="text-xl font-bold text-slate-800 mb-4 px-2 mt-8">Cosas a tener en cuenta 🎯</h2>
+            
+            <!-- Item 1 -->
+            <div class="rounded-2xl p-6 border shadow-sm flex flex-col md:flex-row gap-6 items-start bg-amber-50 border-amber-200">
+                <div class="bg-white p-3 rounded-full shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12H16c-.7 2-2 3-4 3s-3.3-1-4-3H2.5"></path><path d="M5.5 5.1L2 12v6c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2v-6l-3.4-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.8 1.1z"></path></svg>
+                </div>
+                <div class="flex-1 w-full">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-800">Control de Adjuntos y Muestras</h3>
+                        <span class="text-sm font-semibold px-3 py-1 bg-white/60 rounded-full mt-2 md:mt-0 text-slate-600 border border-amber-100">
+                            27 y 29 de Mayo
+                        </span>
+                    </div>
+                    <p class="text-slate-700 mb-4">Hubo un caso donde el adjunto subido era de otra cosa diferente al ingreso (27/05). También faltó revisar que la orden no esté como predeterminada en "muestras" (29/05).</p>
+                    <div class="bg-white/80 rounded-xl p-4 border border-white/60 shadow-sm">
+                        <p class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-1">💡 Tip para la próxima:</p>
+                        <p class="text-sm text-slate-700">Dedicar unos segundos extra para visualizar el archivo antes de subirlo y chequear los campos predeterminados en el sistema.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="rounded-2xl p-6 border shadow-sm flex flex-col md:flex-row gap-6 items-start bg-orange-50 border-orange-200">
+                <div class="bg-white p-3 rounded-full shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="flex-1 w-full">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-800">Carga de Códigos Específicos</h3>
+                        <span class="text-sm font-semibold px-3 py-1 bg-white/60 rounded-full mt-2 md:mt-0 text-slate-600 border border-orange-100">
+                            27 de Mayo
+                        </span>
+                    </div>
+                    <p class="text-slate-700 mb-4">Recordatorio: Cuando un pedido no aclara (ej: Toxo), cargar siempre "Hai". Además, si pide KPTT, cargarlo también junto a Quick (que es solo para TP y RIN).</p>
+                    <div class="bg-white/80 rounded-xl p-4 border border-white/60 shadow-sm">
+                        <p class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-1">💡 Tip para la próxima:</p>
+                        <p class="text-sm text-slate-700">Tener presente estas reglas de validación predeterminadas para evitar tener que mandar a autorizar códigos sueltos al día siguiente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="rounded-2xl p-6 border shadow-sm flex flex-col md:flex-row gap-6 items-start bg-yellow-50 border-yellow-200">
+                <div class="bg-white p-3 rounded-full shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-yellow-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <div class="flex-1 w-full">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-800">Validaciones en IOSFA</h3>
+                        <span class="text-sm font-semibold px-3 py-1 bg-white/60 rounded-full mt-2 md:mt-0 text-slate-600 border border-yellow-100">
+                            29 de Mayo
+                        </span>
+                    </div>
+                    <p class="text-slate-700 mb-4">Quedó pendiente colocar el código de validación en una orden de IOSFA y volver a subirla.</p>
+                    <div class="bg-white/80 rounded-xl p-4 border border-white/60 shadow-sm">
+                        <p class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-1">💡 Tip para la próxima:</p>
+                        <p class="text-sm text-slate-700">Completar el circuito de validación de esta OS antes de guardar la orden física.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fortalezas -->
+        <div id="fortalezas" class="tab-content space-y-4 print-break-inside-avoid">
+            <h2 class="text-xl font-bold text-slate-800 mb-4 px-2 mt-8">¡Lo que estás haciendo genial! ⭐</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Punto 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm relative overflow-hidden">
+                    <div class="mb-4 bg-emerald-50 w-16 h-16 rounded-2xl flex items-center justify-center text-emerald-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Compañerismo y Comunicación</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Excelente dinámica de trabajo en equipo. Te comunicás constantemente para consultar dudas (ej: cuando preguntaste por qué código cargar en Toxo) y para buscar soluciones compartidas cuando algo no cuadra.
+                    </p>
+                </div>
+                <!-- Punto 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm relative overflow-hidden">
+                    <div class="mb-4 bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center text-blue-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Resolución Activa</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Frente a problemas como el escáner fallando, buscás alternativas rápidamente (como apoyarte en otras compañeras para escanear y subir al drive) para no frenar el flujo de trabajo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'block');
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = '');
+            const activeBtn = document.querySelector('.tab-btn.active');
+            if(activeBtn) activeBtn.click();
+        });
+    </script>
+</body>
+</html>
